@@ -96,3 +96,33 @@ footer {
   font-size: 12px;
   padding: 20px 0;
 }
+.chart-controls {
+  display: flex;
+  gap: 8px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.chart-controls button {
+  padding: 9px 16px;
+  border: 1px solid #d6a83e;
+  border-radius: 6px;
+  background: #172235;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.chart-controls button:hover {
+  background: #d6a83e;
+  color: #101827;
+}
+
+#goldChart {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+  background: #101827;
+  border-radius: 8px;
+  margin-top: 12px;
+}
