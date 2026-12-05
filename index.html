@@ -3,139 +3,118 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080e19">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+
   <title>GoldPulse Pro</title>
+
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
 
-<header>
-  <h1>GOLDPULSE PRO</h1>
-  <span class="status">PAPER MODE</span>
-</header>
+  <header class="card">
+    <h1>GoldPulse Pro</h1>
+    <p>XAUUSD Market Analysis Simulator</p>
+    <span id="feedStatus">No verified live market connection</span>
+  </header>
 
-<section class="card">
-  <p class="muted">MARKET INSTRUMENT</p>
-  <h2>XAUUSD · GOLD</h2>
-  <div class="price" id="price">Waiting for feed</div>
-  <p class="muted" id="feedStatus">
-    Market feed not connected
-  </p>
-</section>
+  <main>
 
-<section class="card">
-  <h2>Market Overview</h2>
-  <div class="grid">
-    <div class="metric">
-      <span class="muted">Trend</span>
-      <strong id="trend">Unknown</strong>
-    </div>
-    <div class="metric">
-      <span class="muted">Signal</span>
-      <strong id="signal">None</strong>
-    </div>
-    <div class="metric">
-      <span class="muted">Spread</span>
-      <strong id="spread">--</strong>
-    </div>
-    <div class="metric">
-      <span class="muted">Timeframe</span>
-      <strong>5M</strong>
-    </div>
-  </div>
-</section>
+    <section class="card">
+      <h2>XAUUSD Market Overview</h2>
+      <div id="price">Waiting for verified data</div>
+      <p>Symbol: XAU/USD</p>
+      <p>Mode: Read-only / Paper Trading</p>
+    </section>
 
-<section class="card">
-  <h2>Strategy Analysis</h2>
-  <p>Market structure: <strong>Awaiting data</strong></p>
-  <p>Liquidity: <strong>Not evaluated</strong></p>
-  <p>Order block: <strong>Not evaluated</strong></p>
-  <p>Entry confirmation: <strong>Pending</strong></p>
-</section>
+    <section class="card">
+      <h2>Market Analysis</h2>
+      <p>Market trend: Awaiting data</p>
+      <p>Support: Not available</p>
+      <p>Resistance: Not available</p>
+      <p>Signal: No verified signal</p>
+    </section>
 
-<section class="card">
-  <h2>Paper Trading Account</h2>
-  <div class="grid">
-    <div class="metric">
-      <span class="muted">Virtual Balance</span>
-      <strong id="balance">$10,000.00</strong>
-    </div>
-    <div class="metric">
-      <span class="muted">Floating P/L</span>
-      <strong id="pnl">$0.00</strong>
-    </div>
-    <div class="metric">
-      <span class="muted">Open Positions</span>
-      <strong id="positions">0</strong>
-    </div>
-    <div class="metric">
-      <span class="muted">Win Rate</span>
-      <strong id="winrate">--</strong>
-    </div>
-  </div>
+    <section class="card">
+      <h2>XAUUSD Candlestick Chart</h2>
 
-  <button id="startBtn">Start Paper Simulator</button>
-  <button class="secondary" id="stopBtn">Stop Simulator</button>
-  <p class="muted" id="simStatus">Simulator stopped</p>
-</section>
+      <div class="chart-controls">
+        <button onclick="GoldChart.setTimeframe('1min')">1m</button>
+        <button onclick="GoldChart.setTimeframe('5min')">5m</button>
+        <button onclick="GoldChart.setTimeframe('15min')">15m</button>
+        <button onclick="GoldChart.setTimeframe('1h')">1H</button>
+      </div>
 
-<section class="card">
-  <h2>Recent Activity</h2>
-  <div id="history" class="muted">
-    No simulated trades yet.
-  </div>
-</section>
+      <p id="chartStatus">Loading sample candles...</p>
 
-<footer>
-  GoldPulse Pro · Educational Paper Trading
-  <p>No real broker orders are supported.</p>
-</footer>
+      <canvas id="goldChart" width="900" height="400"></canvas>
 
-<script>
-const state = {
-  running: false,
-  balance: 10000,
-  positions: 0,
-  wins: 0,
-  trades: 0
-};
+      <p>Illustrative sample data only — not live prices.</p>
+    </section>
 
-function updateDashboard() {
-  document.getElementById("balance").textContent =
-    "$" + state.balance.toFixed(2);
+    <section class="card">
+      <h2>Paper Trading Account</h2>
+      <h3>Virtual Balance: $10,000</h3>
+      <p>Mode: Simulation only</p>
+      <button id="startButton" onclick="document.getElementById('paperStatus').textContent='Paper simulation started'">
+        Start Simulation
+      </button>
+      <button id="stopButton" onclick="document.getElementById('paperStatus').textContent='Paper simulation stopped'">
+        Stop Simulation
+      </button>
+      <p id="paperStatus">Simulation stopped</p>
+    </section>
 
-  document.getElementById("positions").textContent =
-    state.positions;
+    <section class="card">
+      <h2>Activity</h2>
+      <p id="activity">GoldPulse Pro initialized.</p>
+    </section>
 
-  document.getElementById("winrate").textContent =
-    state.trades
-      ? (state.wins / state.trades * 100).toFixed(1) + "%"
-      : "--";
-}
+  </main>
 
-document.getElementById("startBtn").onclick = () => {
-  state.running = true;
-  document.getElementById("simStatus").textContent =
-    "Paper simulator active — awaiting market data";
-};
+  <footer>
+    <p>GoldPulse Pro · Educational simulator · No real orders</p>
+  </footer>
 
-document.getElementById("stopBtn").onclick = () => {
-  state.running = false;
-  document.getElementById("simStatus").textContent =
-    "Simulator stopped";
-};
+  <!-- JavaScript modules: load in this exact order -->
+  <script src="./market.js"></script>
+  <script src="./chart.js"></script>
+  <script src="./draw-chart.js"></script>
 
-updateDashboard();
+  <!-- Fictional sample candles for chart testing -->
+  <script>
+    const sampleCandles = [
+      {open:2650, high:2660, low:2645, close:2657},
+      {open:2657, high:2665, low:2652, close:2662},
+      {open:2662, high:2664, low:2648, close:2651},
+      {open:2651, high:2658, low:2642, close:2646},
+      {open:2646, high:2660, low:2644, close:2658},
+      {open:2658, high:2670, low:2655, close:2667},
+      {open:2667, high:2672, low:2659, close:2661},
+      {open:2661, high:2668, low:2656, close:2665}
+    ];
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.error(error));
-  });
-}
-</script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.DrawChart) {
+        DrawChart.draw(sampleCandles);
+      }
+
+      if (window.GoldChart) {
+        GoldChart.setCandles(sampleCandles);
+      }
+    });
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.log("Service worker:", error));
+      });
+    }
+  </script>
 
 </body>
 </html>
