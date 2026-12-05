@@ -1,12 +1,141 @@
 
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#0b1220">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e19">
+  <title>GoldPulse Pro</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
 
+<header>
+  <h1>GOLDPULSE PRO</h1>
+  <span class="status">PAPER MODE</span>
+</header>
+
+<section class="card">
+  <p class="muted">MARKET INSTRUMENT</p>
+  <h2>XAUUSD · GOLD</h2>
+  <div class="price" id="price">Waiting for feed</div>
+  <p class="muted" id="feedStatus">
+    Market feed not connected
+  </p>
+</section>
+
+<section class="card">
+  <h2>Market Overview</h2>
+  <div class="grid">
+    <div class="metric">
+      <span class="muted">Trend</span>
+      <strong id="trend">Unknown</strong>
+    </div>
+    <div class="metric">
+      <span class="muted">Signal</span>
+      <strong id="signal">None</strong>
+    </div>
+    <div class="metric">
+      <span class="muted">Spread</span>
+      <strong id="spread">--</strong>
+    </div>
+    <div class="metric">
+      <span class="muted">Timeframe</span>
+      <strong>5M</strong>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Strategy Analysis</h2>
+  <p>Market structure: <strong>Awaiting data</strong></p>
+  <p>Liquidity: <strong>Not evaluated</strong></p>
+  <p>Order block: <strong>Not evaluated</strong></p>
+  <p>Entry confirmation: <strong>Pending</strong></p>
+</section>
+
+<section class="card">
+  <h2>Paper Trading Account</h2>
+  <div class="grid">
+    <div class="metric">
+      <span class="muted">Virtual Balance</span>
+      <strong id="balance">$10,000.00</strong>
+    </div>
+    <div class="metric">
+      <span class="muted">Floating P/L</span>
+      <strong id="pnl">$0.00</strong>
+    </div>
+    <div class="metric">
+      <span class="muted">Open Positions</span>
+      <strong id="positions">0</strong>
+    </div>
+    <div class="metric">
+      <span class="muted">Win Rate</span>
+      <strong id="winrate">--</strong>
+    </div>
+  </div>
+
+  <button id="startBtn">Start Paper Simulator</button>
+  <button class="secondary" id="stopBtn">Stop Simulator</button>
+  <p class="muted" id="simStatus">Simulator stopped</p>
+</section>
+
+<section class="card">
+  <h2>Recent Activity</h2>
+  <div id="history" class="muted">
+    No simulated trades yet.
+  </div>
+</section>
+
+<footer>
+  GoldPulse Pro · Educational Paper Trading
+  <p>No real broker orders are supported.</p>
+</footer>
+
+<script>
+const state = {
+  running: false,
+  balance: 10000,
+  positions: 0,
+  wins: 0,
+  trades: 0
+};
+
+function updateDashboard() {
+  document.getElementById("balance").textContent =
+    "$" + state.balance.toFixed(2);
+
+  document.getElementById("positions").textContent =
+    state.positions;
+
+  document.getElementById("winrate").textContent =
+    state.trades
+      ? (state.wins / state.trades * 100).toFixed(1) + "%"
+      : "--";
+}
+
+document.getElementById("startBtn").onclick = () => {
+  state.running = true;
+  document.getElementById("simStatus").textContent =
+    "Paper simulator active — awaiting market data";
+};
+
+document.getElementById("stopBtn").onclick = () => {
+  state.running = false;
+  document.getElementById("simStatus").textContent =
+    "Simulator stopped";
+};
+
+updateDashboard();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("GoldPulse offline support ready"))
-      .catch(error => console.error("Service worker error:", error));
+      .catch(error => console.error(error));
   });
 }
+</script>
+
+</body>
+</html>
