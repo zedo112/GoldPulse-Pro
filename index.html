@@ -1,1 +1,12 @@
 
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0b1220">
+
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("GoldPulse offline support ready"))
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
