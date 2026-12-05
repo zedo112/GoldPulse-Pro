@@ -1,0 +1,98 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #080e19;
+  color: #e8edf5;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0 20px;
+  border-bottom: 1px solid #263449;
+}
+
+h1 {
+  color: #f5c451;
+  font-size: 22px;
+}
+
+h2 {
+  font-size: 17px;
+}
+
+.card {
+  background: #121c2b;
+  border: 1px solid #26364b;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+}
+
+.price {
+  font-size: 32px;
+  font-weight: bold;
+  color: #f5c451;
+}
+
+.muted {
+  color: #91a0b5;
+  font-size: 13px;
+}
+
+.status {
+  background: #193b32;
+  color: #55d6a0;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.metric {
+  background: #1a2638;
+  border-radius: 10px;
+  padding: 13px;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 19px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 9px;
+  background: #d9a936;
+  color: #101827;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+button.secondary {
+  background: #26364b;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #8190a5;
+  font-size: 12px;
+  padding: 20px 0;
+}
